@@ -73,3 +73,36 @@ cardBtnPokemon.addEventListener("click", () => {
       cardImgPokemon.alt = "Error al cargar la imagen";
     });
 });
+
+fetch("https://jsonplaceholder.typicode.com/users", {
+  method: "POST",
+  body: JSON.stringify({
+    name: "Natalia",
+    email: "natalia@tripleten.com",
+  }),
+  headers: {
+    "content-type": "application/json",
+  },
+})
+  .then((data) => data.json())
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((err) => {
+    console.log(err);
+  });
+
+fetch("https://jsonplaceholder.typicode.com/users", {
+  method: "POST",
+  body: JSON.stringify("hola soy un texto de prueba"),
+  headers: {
+    "Content-Type": "text/plain",
+  },
+})
+  .then((data) => data.json())
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((err) => {
+    console.log(err);
+  });
